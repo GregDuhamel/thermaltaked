@@ -6,11 +6,12 @@ name: Release
 # The binary is built for x86_64-unknown-linux-musl and linked statically, so
 # it runs on any x86_64 distribution whatever its glibc: a build on the
 # runner's own glibc (2.39 on ubuntu-24.04) would refuse to start on Debian 12
-# or Ubuntu 22.04. Every dependency is pure Rust except `ring`, whose C and
-# assembly `musl-gcc` compiles; the binary opens nothing but files, sockets
-# and D-Bus, so musl's libc is all it needs from the system. Fonts stay the
-# distribution's, as before. The fallback, were this target ever to break,
-# is a dynamic build inside an `ubuntu:22.04` container (glibc 2.35).
+# or Ubuntu 22.04. Every dependency is pure Rust except `aws-lc-sys` (the
+# rustls provider ureq defaults to since 3.6), whose C and assembly `musl-gcc`
+# compiles; the binary opens nothing but files, sockets and D-Bus, so musl's
+# libc is all it needs from the system. Fonts stay the distribution's, as
+# before. The fallback, were this target ever to break, is a dynamic build
+# inside an `ubuntu:22.04` container (glibc 2.35).
 on:
   workflow_dispatch:
 
@@ -42,8 +43,9 @@ jobs:
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
-      # musl-tools brings musl-gcc, for ring's C code; the fonts let `preview`
-      # draw a frame below, as a check that the static binary really runs.
+      # musl-tools brings musl-gcc, for aws-lc-sys's C code; the fonts let
+      # `preview` draw a frame below, as a check that the static binary really
+      # runs.
       - name: Install musl-gcc and DejaVu Sans
         run: |
           sudo apt-get update

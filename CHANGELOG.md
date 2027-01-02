@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-02
+
+Dependencies refreshed; no code change.
+
+### Changed
+
+- ureq 3.6, whose default rustls provider is aws-lc-rs where it was `ring`:
+  TLS to the weather and cover-art servers now goes through aws-lc-rs, which
+  brings the hybrid post-quantum key exchange. `aws-lc-sys` is C and assembly
+  like `ring` was, built by the C compiler alone on x86_64 (its bindings are
+  pregenerated, CMake is only its fallback); the release workflow compiles it
+  with `musl-gcc`, as it did `ring`.
+- zbus 6.12, and every other dependency at its latest compatible version.
+
+### Security
+
+- `Cargo.lock` no longer lists `url` 2.5.8 (RUSTSEC-2026-0592) nor `cookie`
+  0.18.2 (RUSTSEC-2026-0594), which `cargo audit` reported. Neither crate is
+  compiled into the binary: they sit behind ureq's `cookies` feature, which
+  is off.
+
 ## [0.7.0] - 2026-11-18
 
 The D-Bus threads move to zbus 6, which has no blocking API.
@@ -171,7 +192,8 @@ timeouts.
 Releases before 0.4.0 are described on their
 [GitHub releases](https://github.com/GregDuhamel/thermaltaked/releases).
 
-[Unreleased]: https://github.com/GregDuhamel/thermaltaked/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/GregDuhamel/thermaltaked/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/GregDuhamel/thermaltaked/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/GregDuhamel/thermaltaked/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/GregDuhamel/thermaltaked/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/GregDuhamel/thermaltaked/compare/v0.6.0...v0.6.1
