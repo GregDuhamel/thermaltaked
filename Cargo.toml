@@ -1,6 +1,6 @@
 [package]
 name = "thermaltaked"
-version = "0.7.0"
+version = "0.7.1"
 edition = "2024"
 # let-chains, used throughout, landed in 1.88; nalgebra, wide and safe_arch
 # (pulled by imageproc) need 1.89.
@@ -35,7 +35,9 @@ thiserror = "2.0.20"
 # The parser goes through a table before it reaches `Config`, so without
 # `preserve_order` the fans would come out sorted rather than as written.
 toml = { version = "1.1.6", features = ["preserve_order"] }
-ureq = { version = "3.4.2", features = ["json"] }
+# 3.6 is where ureq's default rustls provider became aws-lc-rs (it was ring),
+# which is what the release workflow builds under musl.
+ureq = { version = "3.6", features = ["json"] }
 # The async API driven with `zbus::block_on` from each D-Bus thread: zbus 6
 # has no blocking API, and its own runtime (`default-rt`) needs no executor.
 zbus = "6.3"
